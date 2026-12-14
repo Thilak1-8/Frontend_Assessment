@@ -23,6 +23,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 ## Project structure
 
 - `src/app/page.tsx` — storefront, product filters, cart badge, and footer
+- `src/app/product/[id]/page.tsx` — dynamic product details and metadata
+- `src/lib/products.ts` — shared product catalog
+- `src/components/store-footer.tsx` — shared storefront footer
 - `src/app/globals.css` — global styles and responsive storefront layout
 - `src/app/layout.tsx` — root layout and page metadata
 - `public/products/` — local product photography

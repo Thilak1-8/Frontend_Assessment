@@ -4,99 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Camera,
   Search,
   ShoppingCart,
   Star,
   UserRound,
 } from "lucide-react";
-
-type Category = "All" | "Electronics" | "Clothing" | "Home";
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-  category: Exclude<Category, "All">;
-  brand: string;
-  image: string;
-  description?: string;
-  featured?: boolean;
-};
-
-const categories: Category[] = ["All", "Electronics", "Clothing", "Home"];
-
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Running Shoes",
-    price: 99,
-    category: "Clothing",
-    brand: "Stride",
-    image: "/products/running-shoes.jpg",
-  },
-  {
-    id: 2,
-    name: "Wireless Headphones",
-    price: 199,
-    category: "Electronics",
-    brand: "Soundcore",
-    image: "/products/wireless-headphones.jpg",
-  },
-  {
-    id: 3,
-    name: "Backpack",
-    price: 129,
-    category: "Home",
-    brand: "Northstar",
-    image: "/products/backpack.jpg",
-  },
-  {
-    id: 4,
-    name: "Smartwatch",
-    price: 249,
-    category: "Electronics",
-    brand: "Pulse",
-    image: "/products/smartwatch.jpg",
-  },
-  {
-    id: 5,
-    name: "Sunglasses",
-    price: 149,
-    category: "Clothing",
-    brand: "Sol",
-    image: "/products/sunglasses.jpg",
-  },
-  {
-    id: 6,
-    name: "Digital Camera",
-    price: 499,
-    category: "Electronics",
-    brand: "Lumix",
-    image: "/products/digital-camera.jpg",
-  },
-  {
-    id: 7,
-    name: "T-shirt",
-    price: 29,
-    category: "Clothing",
-    brand: "Basic",
-    image: "/products/t-shirt.jpg",
-  },
-  {
-    id: 8,
-    name: "Smartphone",
-    price: 699,
-    category: "Electronics",
-    brand: "Nova",
-    image: "/products/smartphone.jpg",
-    description:
-      "A bright, responsive display and all-day performance, ready to go wherever you do.",
-    featured: true,
-  },
-];
-
-const brands = [...new Set(products.map((product) => product.brand))];
+import StoreFooter from "@/components/store-footer";
+import { brands, categories, products, type Category } from "@/lib/products";
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -229,7 +143,11 @@ export default function Home() {
                   className={`product-card${product.featured ? " product-card-featured" : ""}`}
                   key={product.id}
                 >
-                  <div className="product-image">
+                  <Link
+                    aria-label={`View ${product.name} details`}
+                    className="product-image"
+                    href={`/product/${product.id}`}
+                  >
                     <Image
                       alt={product.name}
                       fill
@@ -237,10 +155,14 @@ export default function Home() {
                       sizes={product.featured ? "(max-width: 760px) 100vw, 36vw" : "(max-width: 760px) 50vw, 22vw"}
                       src={product.image}
                     />
-                  </div>
+                  </Link>
                   <div className="product-details">
                     <div className="product-name-price">
-                      <h2>{product.name}</h2>
+                    <h2>
+                      <Link className="product-name-link" href={`/product/${product.id}`}>
+                        {product.name}
+                      </Link>
+                    </h2>
                       <p className="product-price">${product.price}</p>
                     </div>
                     {product.featured && (
@@ -293,32 +215,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="store-footer">
-        <div className="store-footer-inner">
-          <div className="footer-column footer-categories">
-            <h2>Filters</h2>
-            <div className="footer-links">
-              {categories.map((item) => <a href="#product-listing-title" key={item}>{item}</a>)}
-            </div>
-            <p className="copyright">© 2026 American</p>
-          </div>
-          <div className="footer-column">
-            <h2>About Us</h2>
-            <div className="footer-links">
-              <a href="#product-listing-title">About Us</a>
-              <a href="mailto:hello@example.com">Contact</a>
-            </div>
-          </div>
-          <div className="footer-column">
-            <h2>Follow Us</h2>
-            <div className="social-links">
-              <a aria-label="Facebook" href="https://www.facebook.com/"><span className="social-facebook">f</span></a>
-              <a aria-label="Twitter" href="https://twitter.com/"><span className="social-x">X</span></a>
-              <a aria-label="Instagram" href="https://www.instagram.com/"><Camera aria-hidden="true" size={17} /></a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <StoreFooter />
     </div>
   );
 }
