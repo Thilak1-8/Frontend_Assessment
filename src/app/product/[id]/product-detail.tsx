@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Minus, Plus, ShoppingCart } from "lucide-react";
 import StoreFooter from "@/components/store-footer";
+import { useCart } from "@/components/cart-provider";
 import type { Product } from "@/lib/products";
 
 type ProductDetailProps = {
@@ -12,8 +13,8 @@ type ProductDetailProps = {
 };
 
 export default function ProductDetail({ product }: ProductDetailProps) {
+  const { addItem, itemCount } = useCart();
   const [quantity, setQuantity] = useState(1);
-  const [cartCount, setCartCount] = useState(0);
   const [cartMessage, setCartMessage] = useState("");
 
   function updateQuantity(nextQuantity: number) {
@@ -22,7 +23,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
   }
 
   function addToCart() {
-    setCartCount((count) => count + quantity);
+    addItem(product.id, quantity);
     setCartMessage(
       `Added ${quantity} ${quantity === 1 ? "item" : "items"} to your cart.`,
     );
@@ -39,15 +40,15 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             <ArrowLeft aria-hidden="true" size={16} />
             Back to products
           </Link>
-          <button
-            aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+          <Link
+            aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
             className="cart-button"
-            type="button"
+            href="/cart"
           >
             <ShoppingCart aria-hidden="true" size={17} />
             <span>Cart</span>
-            <span aria-live="polite" className="cart-badge">{cartCount}</span>
-          </button>
+            <span aria-live="polite" className="cart-badge">{itemCount}</span>
+          </Link>
         </div>
       </header>
 

@@ -24,7 +24,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 - `src/app/page.tsx` — storefront, product filters, cart badge, and footer
 - `src/app/product/[id]/page.tsx` — dynamic product details and metadata
+- `src/app/cart/page.tsx` — shopping cart and order estimate
 - `src/lib/products.ts` — shared product catalog
+- `src/components/cart-provider.tsx` — shared cart state across routes
 - `src/components/store-footer.tsx` — shared storefront footer
 - `src/app/globals.css` — global styles and responsive storefront layout
 - `src/app/layout.tsx` — root layout and page metadata

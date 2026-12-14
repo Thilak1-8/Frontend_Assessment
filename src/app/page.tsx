@@ -10,14 +10,15 @@ import {
   UserRound,
 } from "lucide-react";
 import StoreFooter from "@/components/store-footer";
+import { useCart } from "@/components/cart-provider";
 import { brands, categories, products, type Category } from "@/lib/products";
 
 export default function Home() {
+  const { addItem, itemCount } = useCart();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category>("All");
   const [maxPrice, setMaxPrice] = useState(1000);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [cartCount, setCartCount] = useState(0);
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.name.toLowerCase().includes(query.toLowerCase());
@@ -57,15 +58,15 @@ export default function Home() {
           </label>
 
           <div className="header-actions">
-            <button
-              aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+            <Link
+              aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
               className="cart-button"
-              type="button"
+              href="/cart"
             >
               <ShoppingCart aria-hidden="true" size={17} />
               <span>Cart</span>
-              <span aria-live="polite" className="cart-badge">{cartCount}</span>
-            </button>
+              <span aria-live="polite" className="cart-badge">{itemCount}</span>
+            </Link>
             <button aria-label="Your profile" className="profile-button" type="button">
               <UserRound aria-hidden="true" size={18} />
             </button>
@@ -158,11 +159,11 @@ export default function Home() {
                   </Link>
                   <div className="product-details">
                     <div className="product-name-price">
-                    <h2>
-                      <Link className="product-name-link" href={`/product/${product.id}`}>
-                        {product.name}
-                      </Link>
-                    </h2>
+                      <h2>
+                        <Link className="product-name-link" href={`/product/${product.id}`}>
+                          {product.name}
+                        </Link>
+                      </h2>
                       <p className="product-price">${product.price}</p>
                     </div>
                     {product.featured && (
@@ -184,7 +185,7 @@ export default function Home() {
                     )}
                     <button
                       className="add-to-cart"
-                      onClick={() => setCartCount((count) => count + 1)}
+                      onClick={() => addItem(product.id)}
                       type="button"
                     >
                       Add to Cart
