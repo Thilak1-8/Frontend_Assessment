@@ -249,6 +249,34 @@ button {
   margin-top: 16px;
 }
 
+.price-filter-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.price-filter > .price-min-control {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.price-min-control input {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 5px;
+  color: #fff;
+  font-size: 12px;
+  max-width: 82px;
+  padding: 4px 6px;
+  width: 82px;
+}
+
+.price-max-label {
+  margin-top: 10px;
+}
+
 .price-filter input[type="range"] {
   accent-color: #fff;
   cursor: pointer;
@@ -262,6 +290,15 @@ button {
   font-size: 11px;
   justify-content: space-between;
   margin-top: 3px;
+}
+
+.listing-loading {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: 360px;
 }
 
 .filter-panel-brands {
