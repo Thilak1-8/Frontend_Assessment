@@ -29,7 +29,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 - `src/app/cart/page.tsx` — shopping cart and order estimate
 - `src/lib/products.ts` — shared product catalog
 - `src/lib/catalog-filters.ts` — parsing and serializing listing filters
-- `src/components/cart-provider.tsx` — shared cart state across routes
+- `src/components/cart-provider.tsx` — shared cart state, persisted in localStorage
 - `src/components/store-footer.tsx` — shared storefront footer
 - `src/app/globals.css` — global styles and responsive storefront layout
 - `src/app/layout.tsx` — root layout and page metadata
