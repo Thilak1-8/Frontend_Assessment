@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Frontend — Your next project starts here",
+  title: "Product Listing | Frontend Assessment",
   description:
-    "A responsive Next.js and Tailwind CSS starter for turning your next big idea into something real.",
+    "Browse products by category, brand, and price in a responsive storefront.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

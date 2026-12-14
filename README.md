@@ -1,6 +1,6 @@
 # Frontend Assessment
 
-A responsive frontend starter built with Next.js, TypeScript, Tailwind CSS, and Lucide icons.
+A responsive product storefront built with Next.js, TypeScript, Tailwind CSS, and Lucide icons.
 
 ## Getting started
 
@@ -22,6 +22,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Project structure
 
-- `src/app/page.tsx` — homepage, sections, and footer
-- `src/app/globals.css` — global styles and responsive Tailwind-compatible CSS
+- `src/app/page.tsx` — storefront, product filters, cart badge, and footer
+- `src/app/globals.css` — global styles and responsive storefront layout
 - `src/app/layout.tsx` — root layout and page metadata
+- `public/products/` — local product photography

@@ -1,247 +1,324 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
 import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  Check,
-  Code2,
-  Layers3,
-  Sparkles,
-  Zap,
+  Camera,
+  Search,
+  ShoppingCart,
+  Star,
+  UserRound,
 } from "lucide-react";
 
-const highlights = [
-  "A clean, responsive starting point",
-  "Built with Next.js and Tailwind CSS",
-  "Ready for your next big idea",
+type Category = "All" | "Electronics" | "Clothing" | "Home";
+
+type Product = {
+  id: number;
+  name: string;
+  price: number;
+  category: Exclude<Category, "All">;
+  brand: string;
+  image: string;
+  description?: string;
+  featured?: boolean;
+};
+
+const categories: Category[] = ["All", "Electronics", "Clothing", "Home"];
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Running Shoes",
+    price: 99,
+    category: "Clothing",
+    brand: "Stride",
+    image: "/products/running-shoes.jpg",
+  },
+  {
+    id: 2,
+    name: "Wireless Headphones",
+    price: 199,
+    category: "Electronics",
+    brand: "Soundcore",
+    image: "/products/wireless-headphones.jpg",
+  },
+  {
+    id: 3,
+    name: "Backpack",
+    price: 129,
+    category: "Home",
+    brand: "Northstar",
+    image: "/products/backpack.jpg",
+  },
+  {
+    id: 4,
+    name: "Smartwatch",
+    price: 249,
+    category: "Electronics",
+    brand: "Pulse",
+    image: "/products/smartwatch.jpg",
+  },
+  {
+    id: 5,
+    name: "Sunglasses",
+    price: 149,
+    category: "Clothing",
+    brand: "Sol",
+    image: "/products/sunglasses.jpg",
+  },
+  {
+    id: 6,
+    name: "Digital Camera",
+    price: 499,
+    category: "Electronics",
+    brand: "Lumix",
+    image: "/products/digital-camera.jpg",
+  },
+  {
+    id: 7,
+    name: "T-shirt",
+    price: 29,
+    category: "Clothing",
+    brand: "Basic",
+    image: "/products/t-shirt.jpg",
+  },
+  {
+    id: 8,
+    name: "Smartphone",
+    price: 699,
+    category: "Electronics",
+    brand: "Nova",
+    image: "/products/smartphone.jpg",
+    description:
+      "A bright, responsive display and all-day performance, ready to go wherever you do.",
+    featured: true,
+  },
 ];
 
-const features = [
-  {
-    icon: Layers3,
-    number: "01",
-    title: "Start with structure",
-    description:
-      "A thoughtful layout gives your ideas room to grow, from the first sketch to a polished product.",
-  },
-  {
-    icon: Zap,
-    number: "02",
-    title: "Move at your pace",
-    description:
-      "Reusable utility classes and simple components make it easy to iterate without slowing down.",
-  },
-  {
-    icon: Code2,
-    number: "03",
-    title: "Make it your own",
-    description:
-      "Bring in your content, connect your tools, and shape the experience around what you are building.",
-  },
-];
+const brands = [...new Set(products.map((product) => product.brand))];
 
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<Category>("All");
+  const [maxPrice, setMaxPrice] = useState(1000);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [cartCount, setCartCount] = useState(0);
+
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name.toLowerCase().includes(query.toLowerCase());
+    const matchesCategory = category === "All" || product.category === category;
+    const matchesPrice = product.price <= maxPrice;
+    const matchesBrand =
+      selectedBrands.length === 0 || selectedBrands.includes(product.brand);
+
+    return matchesSearch && matchesCategory && matchesPrice && matchesBrand;
+  });
+
+  function toggleBrand(brand: string) {
+    setSelectedBrands((current) =>
+      current.includes(brand)
+        ? current.filter((selected) => selected !== brand)
+        : [...current, brand],
+    );
+  }
+
   return (
-    <>
-      <header className="site-header">
-        <div className="container nav-wrap">
-          <a aria-label="Frontend home" className="brand" href="#home">
-            <span className="brand-mark">
-              <Code2 aria-hidden="true" size={19} strokeWidth={2.5} />
-            </span>
-            <span>frontend<span className="brand-dot">.</span></span>
-          </a>
+    <div className="storefront">
+      <header className="store-header">
+        <div className="store-header-inner">
+          <Link aria-label="Logo home" className="store-logo" href="/">
+            Logo
+          </Link>
 
-          <nav aria-label="Main navigation" className="desktop-nav">
-            <a href="#features">Why this starter</a>
-            <a href="#about">The stack</a>
-          </nav>
+          <label className="search-box">
+            <Search aria-hidden="true" size={17} />
+            <input
+              aria-label="Search products"
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search for products..."
+              type="search"
+              value={query}
+            />
+          </label>
 
-          <a className="nav-cta" href="#get-started">
-            Get started <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
+          <div className="header-actions">
+            <button
+              aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+              className="cart-button"
+              type="button"
+            >
+              <ShoppingCart aria-hidden="true" size={17} />
+              <span>Cart</span>
+              <span aria-live="polite" className="cart-badge">{cartCount}</span>
+            </button>
+            <button aria-label="Your profile" className="profile-button" type="button">
+              <UserRound aria-hidden="true" size={18} />
+            </button>
+          </div>
         </div>
       </header>
 
-      <main>
-        <section aria-labelledby="hero-title" className="hero container" id="home">
-          <div className="hero-copy">
-            <a className="announcement" href="#features">
-              <span className="announcement-dot" />
-              Your next project starts here
-              <ArrowRight aria-hidden="true" size={14} />
-            </a>
+      <main className="store-main">
+        <aside aria-label="Product filters" className="filter-sidebar">
+          <section className="filter-panel filter-panel-primary">
+            <h2>Filters</h2>
+            <fieldset className="filter-group">
+              <legend>Category</legend>
+              {categories.map((item) => (
+                <label className="filter-option" key={item}>
+                  <input
+                    checked={category === item}
+                    name="category"
+                    onChange={() => setCategory(item)}
+                    type="radio"
+                    value={item}
+                  />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </fieldset>
 
-            <h1 id="hero-title">
-              Good ideas
-              <br />
-              deserve a <span>great start.</span>
-            </h1>
-            <p className="hero-description">
-              A fresh, flexible frontend foundation for turning what you have
-              imagined into something real.
-            </p>
-
-            <div className="hero-actions" id="get-started">
-              <a className="button button-primary" href="#features">
-                Explore the starter <ArrowRight aria-hidden="true" size={17} />
-              </a>
-              <a className="button button-secondary" href="#about">
-                See what&apos;s inside
-              </a>
+            <div className="filter-group price-filter">
+              <label htmlFor="price-range">Price</label>
+              <input
+                aria-label="Maximum price"
+                id="price-range"
+                max="1000"
+                min="0"
+                onChange={(event) => setMaxPrice(Number(event.target.value))}
+                step="10"
+                type="range"
+                value={maxPrice}
+              />
+              <div className="range-labels"><span>$0</span><span>${maxPrice}</span></div>
             </div>
+          </section>
 
-            <div className="hero-proof">
-              <div aria-hidden="true" className="avatar-stack">
-                <span>J</span>
-                <span>M</span>
-                <span>A</span>
-              </div>
-              <p>
-                Made for makers
-                <span>Ready when you are</span>
-              </p>
-            </div>
-          </div>
+          <section className="filter-panel filter-panel-brands">
+            <h2>Brand</h2>
+            <fieldset className="filter-group">
+              <legend className="visually-hidden">Brand</legend>
+              {brands.map((brand) => (
+                <label className="filter-option" key={brand}>
+                  <input
+                    checked={selectedBrands.includes(brand)}
+                    onChange={() => toggleBrand(brand)}
+                    type="checkbox"
+                    value={brand}
+                  />
+                  <span>{brand}</span>
+                </label>
+              ))}
+            </fieldset>
+          </section>
+        </aside>
 
-          <div aria-label="Project dashboard preview" className="preview-wrap">
-            <div className="preview-glow" />
-            <div className="preview-card">
-              <div className="preview-topbar">
-                <div className="window-dots" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <span>your-next-project</span>
-                <span className="live-pill"><span /> Live</span>
-              </div>
-              <div className="preview-content">
-                <div className="preview-heading">
-                  <div>
-                    <span className="eyebrow">OVERVIEW</span>
-                    <h2>Project dashboard</h2>
-                  </div>
-                  <button aria-label="More dashboard options" className="icon-button" type="button">
-                    <span>•••</span>
-                  </button>
-                </div>
-                <div className="metric-card">
-                  <div className="metric-top">
-                    <span>Project momentum</span>
-                    <span className="metric-change"><ArrowUpRight size={13} /> 24.8%</span>
-                  </div>
-                  <div className="metric-value">Looking good<span>.</span></div>
-                  <div aria-hidden="true" className="chart">
-                    <div className="chart-grid" />
-                    <svg preserveAspectRatio="none" viewBox="0 0 500 112">
-                      <defs>
-                        <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0%" stopColor="#b7f36b" stopOpacity=".22" />
-                          <stop offset="100%" stopColor="#b7f36b" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 89 C35 80 37 96 76 72 S122 81 157 57 S203 69 239 48 S286 62 322 34 S367 52 402 27 S458 35 500 10 V112 H0Z" fill="url(#chartFill)" />
-                      <path d="M0 89 C35 80 37 96 76 72 S122 81 157 57 S203 69 239 48 S286 62 322 34 S367 52 402 27 S458 35 500 10" fill="none" stroke="#b7f36b" strokeLinecap="round" strokeWidth="3" />
-                      <circle cx="500" cy="10" r="5" fill="#b7f36b" />
-                    </svg>
-                  </div>
-                  <div className="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
-                </div>
-                <div className="preview-bottom">
-                  <div className="mini-stat">
-                    <span className="mini-icon"><BarChart3 size={15} /></span>
-                    <span>Momentum <strong>On track</strong></span>
-                  </div>
-                  <div className="mini-stat">
-                    <span className="mini-icon mini-icon-purple"><Sparkles size={15} /></span>
-                    <span>Next milestone <strong>Launch day</strong></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="floating-note">
-              <span className="check-icon"><Check size={15} strokeWidth={3} /></span>
-              <span>All systems go<strong>Ship something great</strong></span>
-            </div>
-          </div>
-
-          <a aria-label="Scroll to features" className="scroll-cue" href="#features">
-            <ArrowDown aria-hidden="true" size={16} />
-          </a>
-        </section>
-
-        <section aria-label="Project benefits" className="benefit-strip">
-          <div className="container benefit-inner">
-            {highlights.map((highlight) => (
-              <div className="benefit" key={highlight}>
-                <span><Check aria-hidden="true" size={14} strokeWidth={3} /></span>
-                {highlight}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="features-title" className="features-section container" id="features">
-          <div className="section-heading">
-            <span className="eyebrow">A BETTER WAY TO BEGIN</span>
-            <h2 id="features-title">Everything you need.<br /><span>Nothing in your way.</span></h2>
-            <p>A considered foundation to help you focus on the part that matters: making something people love.</p>
-          </div>
-          <div className="feature-grid">
-            {features.map(({ icon: Icon, number, title, description }) => (
-              <article className="feature-card" key={number}>
-                <div className="feature-card-top">
-                  <span className="feature-icon"><Icon aria-hidden="true" size={19} /></span>
-                  <span className="feature-number">{number}</span>
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <a aria-label={`Learn more: ${title}`} className="feature-link" href="#about">
-                  <ArrowUpRight aria-hidden="true" size={17} />
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="stack-title" className="stack-section" id="about">
-          <div className="container stack-inner">
+        <section aria-labelledby="product-listing-title" className="product-section">
+          <div className="product-heading">
             <div>
-              <span className="eyebrow">THE RIGHT TOOLS, BUILT IN</span>
-              <h2 id="stack-title">A modern stack for<br />the work ahead.</h2>
-            </div>
-            <div className="stack-list">
-              <div><span className="stack-symbol next-symbol">N</span><span><strong>Next.js</strong><small>App Router · React framework</small></span><Check aria-hidden="true" size={17} /></div>
-              <div><span className="stack-symbol tailwind-symbol">✳</span><span><strong>Tailwind CSS</strong><small>Utility-first styling</small></span><Check aria-hidden="true" size={17} /></div>
-              <div><span className="stack-symbol lucide-symbol"><Sparkles size={17} /></span><span><strong>Lucide icons</strong><small>Clean, consistent iconography</small></span><Check aria-hidden="true" size={17} /></div>
+              <h1 id="product-listing-title">Product Listing</h1>
+              <p>{filteredProducts.length} products to explore</p>
             </div>
           </div>
-        </section>
 
-        <section aria-labelledby="closing-title" className="closing-section container">
-          <div className="closing-card">
-            <div className="closing-sparkle"><Sparkles aria-hidden="true" size={20} /></div>
-            <span className="eyebrow">YOUR MOVE</span>
-            <h2 id="closing-title">So, what will you make?</h2>
-            <p>The canvas is ready. Bring your big idea and make yourself at home.</p>
-            <a className="button button-dark" href="#home">
-              Start building <ArrowRight aria-hidden="true" size={17} />
-            </a>
-          </div>
+          {filteredProducts.length > 0 ? (
+            <div className="product-grid">
+              {filteredProducts.map((product) => (
+                <article
+                  className={`product-card${product.featured ? " product-card-featured" : ""}`}
+                  key={product.id}
+                >
+                  <div className="product-image">
+                    <Image
+                      alt={product.name}
+                      fill
+                      loading="eager"
+                      sizes={product.featured ? "(max-width: 760px) 100vw, 36vw" : "(max-width: 760px) 50vw, 22vw"}
+                      src={product.image}
+                    />
+                  </div>
+                  <div className="product-details">
+                    <div className="product-name-price">
+                      <h2>{product.name}</h2>
+                      <p className="product-price">${product.price}</p>
+                    </div>
+                    {product.featured && (
+                      <div className="featured-description">
+                        <div aria-label="Rated 4 out of 5 stars" className="product-rating" role="img">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              aria-hidden="true"
+                              fill={star < 5 ? "currentColor" : "none"}
+                              key={star}
+                              size={14}
+                            />
+                          ))}
+                        </div>
+                        <p>{product.description}</p>
+                        <span>Category</span>
+                        <strong>{product.category}</strong>
+                      </div>
+                    )}
+                    <button
+                      className="add-to-cart"
+                      onClick={() => setCartCount((count) => count + 1)}
+                      type="button"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-state" role="status">
+              <Search aria-hidden="true" size={22} />
+              <h2>No products found</h2>
+              <p>Try changing your search or filters.</p>
+              <button
+                className="reset-filters"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All");
+                  setMaxPrice(1000);
+                  setSelectedBrands([]);
+                }}
+                type="button"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <a aria-label="Frontend home" className="brand footer-brand" href="#home">
-            <span className="brand-mark"><Code2 aria-hidden="true" size={18} strokeWidth={2.5} /></span>
-            <span>frontend<span className="brand-dot">.</span></span>
-          </a>
-          <p>Made for what comes next.</p>
-          <span className="copyright">© 2026 Frontend starter</span>
+      <footer className="store-footer">
+        <div className="store-footer-inner">
+          <div className="footer-column footer-categories">
+            <h2>Filters</h2>
+            <div className="footer-links">
+              {categories.map((item) => <a href="#product-listing-title" key={item}>{item}</a>)}
+            </div>
+            <p className="copyright">© 2026 American</p>
+          </div>
+          <div className="footer-column">
+            <h2>About Us</h2>
+            <div className="footer-links">
+              <a href="#product-listing-title">About Us</a>
+              <a href="mailto:hello@example.com">Contact</a>
+            </div>
+          </div>
+          <div className="footer-column">
+            <h2>Follow Us</h2>
+            <div className="social-links">
+              <a aria-label="Facebook" href="https://www.facebook.com/"><span className="social-facebook">f</span></a>
+              <a aria-label="Twitter" href="https://twitter.com/"><span className="social-x">X</span></a>
+              <a aria-label="Instagram" href="https://www.instagram.com/"><Camera aria-hidden="true" size={17} /></a>
+            </div>
+          </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
